@@ -6,7 +6,7 @@ package mastermind_beyris_deswardt_mary.ihm;
 
 import java.awt.GridLayout;
 import javax.swing.*;
-import mastermind.modele.Essai;
+import mastermind_beyris_deswardt_mary.modele.*;
 
 public class LigneGraphique extends JPanel {
     private final PionGraphique[] pions = new PionGraphique[4];
