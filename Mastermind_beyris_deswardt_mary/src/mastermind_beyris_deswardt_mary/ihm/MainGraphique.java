@@ -4,10 +4,12 @@
  */
 package mastermind_beyris_deswardt_mary.ihm;
 
-/**
- *
- * @author numabeyris
- */
 public class MainGraphique {
-    
+
+    public static void main(String[] args) {
+        boolean demo = args.length > 0 && args[0].endsWith("demo");
+        javax.swing.SwingUtilities.invokeLater(
+                () -> new FenetreJeu(demo).setVisible(true));
+    }
 }
+

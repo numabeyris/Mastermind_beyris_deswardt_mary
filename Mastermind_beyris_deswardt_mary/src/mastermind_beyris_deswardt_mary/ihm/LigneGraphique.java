@@ -4,10 +4,31 @@
  */
 package mastermind_beyris_deswardt_mary.ihm;
 
-/**
- *
- * @author numabeyris
- */
-public class LigneGraphique {
-    
+import java.awt.GridLayout;
+import javax.swing.*;
+import mastermind.modele.Essai;
+
+public class LigneGraphique extends JPanel {
+    private final PionGraphique[] pions = new PionGraphique[4];
+    private final JLabel bp = new JLabel("-", SwingConstants.CENTER);
+    private final JLabel mp = new JLabel("-", SwingConstants.CENTER);
+
+    public LigneGraphique(int numero) {
+        setLayout(new GridLayout(1, 7, 4, 0));
+        add(new JLabel(String.valueOf(numero), SwingConstants.CENTER));
+        for (int i = 0; i < pions.length; i++) {
+            pions[i] = new PionGraphique();
+            add(pions[i]);
+        }
+        add(bp);
+        add(mp);
+    }
+
+    public void afficher(Essai essai) {
+        for (int i = 0; i < pions.length; i++) {
+            pions[i].afficher(essai == null ? "" : essai.getProposition().couleurA(i));
+        }
+        bp.setText(essai == null ? "-" : String.valueOf(essai.getResultat().getBienPlaces()));
+        mp.setText(essai == null ? "-" : String.valueOf(essai.getResultat().getMalPlaces()));
+    }
 }
