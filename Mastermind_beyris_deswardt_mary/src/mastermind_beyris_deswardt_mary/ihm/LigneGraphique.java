@@ -6,7 +6,7 @@ package mastermind_beyris_deswardt_mary.ihm;
 
 import java.awt.GridLayout;
 import javax.swing.*;
-import mastermind_beyris_deswardt_mary.modele.*;
+import mastermind_beyris_deswardt_mary.modele.Essai;
 
 public class LigneGraphique extends JPanel {
     private final PionGraphique[] pions = new PionGraphique[4];
@@ -26,9 +26,12 @@ public class LigneGraphique extends JPanel {
 
     public void afficher(Essai essai) {
         for (int i = 0; i < pions.length; i++) {
-            pions[i].afficher(essai == null ? "" : essai.getProposition().couleurA(i));
+            String code = essai == null ? "" : essai.getProposition().couleurA(i);
+            pions[i].afficher(code);
         }
-        bp.setText(essai == null ? "-" : String.valueOf(essai.getResultat().getBienPlaces()));
-        mp.setText(essai == null ? "-" : String.valueOf(essai.getResultat().getMalPlaces()));
+        bp.setText(essai == null ? "-"
+                : String.valueOf(essai.getResultat().getBienPlaces()));
+        mp.setText(essai == null ? "-"
+                : String.valueOf(essai.getResultat().getMalPlaces()));
     }
 }

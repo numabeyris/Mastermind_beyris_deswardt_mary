@@ -4,11 +4,10 @@
  */
 package mastermind_beyris_deswardt_mary.ihm;
 
-import java.awt.*;
 import javax.swing.*;
+import java.awt.*;
 
 public class PionGraphique extends JLabel {
-
     public PionGraphique() {
         super("", SwingConstants.CENTER);
         setOpaque(true);
@@ -25,12 +24,13 @@ public class PionGraphique extends JLabel {
             case "J": return new Color(255, 219, 114);
             case "O": return new Color(255, 192, 138);
             case "M": return new Color(114, 78, 135);
-            default: return Color.WHITE;
+            default:  return Color.WHITE;
         }
     }
 
     public static Color encre(String code) {
-        return code.isEmpty() || "J".equals(code) || "O".equals(code) ? Color.BLACK : Color.WHITE;
+        return code.isEmpty() || "J".equals(code) || "O".equals(code)
+                ? Color.BLACK : Color.WHITE;
     }
 
     public void afficher(String code) {

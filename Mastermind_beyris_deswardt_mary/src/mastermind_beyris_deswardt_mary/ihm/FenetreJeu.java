@@ -1,21 +1,21 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package mastermind_beyris_deswardt_mary.ihm;
 
+import javax.swing.*;
+import java.awt.GridLayout;
+import mastermind_beyris_deswardt_mary.modele.*;
+
 /**
  *
- * @author numabeyris
+ * @author gusta
  */
-public class FenetreJeu extends javax.swing.JPanel {
+public class FenetreJeu extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
 
-    /**
-     * Creates new form FenetreJeu
-     */
-    public FenetreJeu() {
-        initComponents();
-    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -26,84 +26,271 @@ public class FenetreJeu extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        zonePlateau = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        zoneCouleurs = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        zoneBrouillon = new javax.swing.JPanel();
+        lblEtat = new javax.swing.JLabel();
+        lblSecret = new javax.swing.JLabel();
+        btnRetirer = new javax.swing.JButton();
+        btnValider = new javax.swing.JButton();
+        btnRejouer = new javax.swing.JButton();
 
-        jButton1.setText("retirer le dernier");
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Mastermind");
 
-        jButton2.setText("valider");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        javax.swing.GroupLayout zonePlateauLayout = new javax.swing.GroupLayout(zonePlateau);
+        zonePlateau.setLayout(zonePlateauLayout);
+        zonePlateauLayout.setHorizontalGroup(
+            zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 217, Short.MAX_VALUE)
+        );
+        zonePlateauLayout.setVerticalGroup(
+            zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 477, Short.MAX_VALUE)
+        );
 
-        jButton3.setText("Rejouer");
+        jLabel1.setText("Couleur");
 
-        jLabel1.setText("couleurs");
+        javax.swing.GroupLayout zoneCouleursLayout = new javax.swing.GroupLayout(zoneCouleurs);
+        zoneCouleurs.setLayout(zoneCouleursLayout);
+        zoneCouleursLayout.setHorizontalGroup(
+            zoneCouleursLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        zoneCouleursLayout.setVerticalGroup(
+            zoneCouleursLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
 
-        jLabel2.setText("proposition en cours");
+        jLabel2.setText("Proposition en préparation");
 
-        jLabel3.setText("Essai 1 sur 10");
+        javax.swing.GroupLayout zoneBrouillonLayout = new javax.swing.GroupLayout(zoneBrouillon);
+        zoneBrouillon.setLayout(zoneBrouillonLayout);
+        zoneBrouillonLayout.setHorizontalGroup(
+            zoneBrouillonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        zoneBrouillonLayout.setVerticalGroup(
+            zoneBrouillonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
 
-        jLabel4.setText("secret : ????");
+        lblEtat.setText("Essai 1 sur 10");
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
+        lblSecret.setText("Secret : ? ? ? ?");
+
+        btnRetirer.setText("Retirer le dernier ");
+        btnRetirer.addActionListener(this::btnRetirerActionPerformed);
+
+        btnValider.setText("Valider");
+        btnValider.addActionListener(this::btnValiderActionPerformed);
+
+        btnRejouer.setText("Rejouer");
+        btnRejouer.addActionListener(this::btnRejouerActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(269, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(zonePlateau, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(106, 106, 106))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jButton3)
-                                .addComponent(jButton2)
-                                .addComponent(jButton1))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel3)
-                                .addComponent(jLabel2)
-                                .addComponent(jLabel4)))
-                        .addGap(119, 119, 119))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(90, 90, 90)
+                        .addComponent(jLabel1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addComponent(zoneCouleurs, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(62, 62, 62)
+                        .addComponent(zoneBrouillon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(78, 78, 78)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblSecret)
+                            .addComponent(lblEtat, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(8, 8, 8)
+                                .addComponent(btnRetirer))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addComponent(btnValider, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRejouer, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(107, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(26, 26, 26)
+            .addComponent(zonePlateau, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(41, 41, 41)
                 .addComponent(jLabel1)
-                .addGap(68, 68, 68)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(zoneCouleurs, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
-                .addGap(74, 74, 74)
-                .addComponent(jLabel3)
-                .addGap(28, 28, 28)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 84, Short.MAX_VALUE)
-                .addComponent(jButton1)
-                .addGap(35, 35, 35)
-                .addComponent(jButton2)
-                .addGap(31, 31, 31)
-                .addComponent(jButton3)
-                .addGap(113, 113, 113))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(zoneBrouillon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblEtat)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSecret)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnRetirer)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnValider)
+                    .addComponent(btnRejouer))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void btnRetirerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetirerActionPerformed
+       retirer();
+    }//GEN-LAST:event_btnRetirerActionPerformed
 
+    private void btnValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnValiderActionPerformed
+       valider();
+    }//GEN-LAST:event_btnValiderActionPerformed
+
+    private void btnRejouerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRejouerActionPerformed
+       nouvellePartie();
+    }//GEN-LAST:event_btnRejouerActionPerformed
+private Partie partie;
+private final boolean demonstration;
+private final StringBuilder brouillon = new StringBuilder();
+private final LigneGraphique[] lignes = new LigneGraphique[Partie.MAX_ESSAIS];
+private final PionGraphique[] apercu = new PionGraphique[4];
+private final JButton[] boutonsCouleur = new JButton[Combinaison.COULEURS.length()];
+
+public FenetreJeu() { this(false); }
+
+public FenetreJeu(boolean demonstration) {
+    this.demonstration = demonstration;
+    initComponents();
+    construireComposants();
+    nouvellePartie();
+    pack();
+    setLocationRelativeTo(null);
+}
+
+private void construireComposants() {
+    zonePlateau.setLayout(new GridLayout(lignes.length + 1, 1, 0, 3));
+    JPanel entete = new JPanel(new GridLayout(1, 7, 4, 0));
+    for (String titre : new String[]{"Essai", "P1", "P2", "P3", "P4", "BP", "MP"})
+        entete.add(new JLabel(titre, SwingConstants.CENTER));
+    zonePlateau.add(entete);
+    for (int i = 0; i < lignes.length; i++) {
+        lignes[i] = new LigneGraphique(i + 1);
+        zonePlateau.add(lignes[i]);
+    }
+    zoneBrouillon.setLayout(new GridLayout(1, 4, 3, 0));
+    for (int i = 0; i < apercu.length; i++) {
+        apercu[i] = new PionGraphique();
+        zoneBrouillon.add(apercu[i]);
+    }
+    zoneCouleurs.setLayout(new GridLayout(2, 3, 3, 3));
+    for (int i = 0; i < boutonsCouleur.length; i++) {
+        final String code = String.valueOf(Combinaison.COULEURS.charAt(i));
+        JButton bouton = new JButton(code);
+        bouton.setBackground(PionGraphique.fond(code));
+        bouton.setForeground(PionGraphique.encre(code));
+        bouton.setOpaque(true);
+        bouton.addActionListener(e -> ajouter(code));
+        boutonsCouleur[i] = bouton;
+        zoneCouleurs.add(bouton);
+    }
+}
+
+private void actualiser() {
+    int n = partie.getNombreEssais();
+    boolean fini = partie.estTerminee();
+    for (int i = 0; i < lignes.length; i++)
+        lignes[i].afficher(i < n ? partie.getEssai(i) : null);
+    for (int i = 0; i < apercu.length; i++)
+        apercu[i].afficher(i < brouillon.length() ? brouillon.substring(i, i + 1) : "");
+    for (JButton bouton : boutonsCouleur)
+        bouton.setEnabled(!fini && brouillon.length() < 4);
+    btnRetirer.setEnabled(!fini && brouillon.length() > 0);
+    btnValider.setEnabled(!fini && brouillon.length() == 4);
+    btnRejouer.setEnabled(fini);
+    lblSecret.setText("Secret : " + partie.getSecretRevele());
+    if (!fini)
+        lblEtat.setText("Essai " + (n + 1) + " sur " + Partie.MAX_ESSAIS);
+    else if ("gagnee".equals(partie.getEtat()))
+        lblEtat.setText("Victoire en " + n + " essai(s)");
+    else
+        lblEtat.setText("Perdu en " + n + " essais");
+}
+
+private void ajouter(String code) {
+    if (partie.estTerminee() || brouillon.length() >= 4) return;
+    brouillon.append(code);
+    actualiser();
+}
+
+private void retirer() {
+    if (partie.estTerminee() || brouillon.length() == 0) return;
+    brouillon.deleteCharAt(brouillon.length() - 1);
+    actualiser();
+}
+
+private void valider() {
+    if (partie.proposer(brouillon.toString())) brouillon.setLength(0);
+    actualiser();
+}
+
+private void nouvellePartie() {
+    Combinaison secret = demonstration ? new Combinaison("RBRV")
+            : Combinaison.tirer(new java.util.Random());
+    partie = new Partie(secret);
+    brouillon.setLength(0);
+    actualiser();
+}
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new FenetreJeu().setVisible(true));
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btnRejouer;
+    private javax.swing.JButton btnRetirer;
+    private javax.swing.JButton btnValider;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel lblEtat;
+    private javax.swing.JLabel lblSecret;
+    private javax.swing.JPanel zoneBrouillon;
+    private javax.swing.JPanel zoneCouleurs;
+    private javax.swing.JPanel zonePlateau;
     // End of variables declaration//GEN-END:variables
 }

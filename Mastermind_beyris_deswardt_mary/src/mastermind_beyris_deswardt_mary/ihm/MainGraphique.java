@@ -5,11 +5,9 @@
 package mastermind_beyris_deswardt_mary.ihm;
 
 public class MainGraphique {
-
     public static void main(String[] args) {
-        boolean demo = args.length > 0 && args[0].endsWith("demo");
+        boolean demo = args.length > 0 && "--demo".equals(args[0]);
         javax.swing.SwingUtilities.invokeLater(
-                () -> new FenetreJeu(demo).setVisible(true));
+            () -> new FenetreJeu(demo).setVisible(true));
     }
 }
-
